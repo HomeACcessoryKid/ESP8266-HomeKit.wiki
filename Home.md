@@ -1,3 +1,5 @@
+# Build instructions for ESP8266-HomeKit
+
 ## Prerequisites
 - `xtensa-lx106-elf-gcc` toolchain. Recommended way to get this on your computer is to install [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk). Install using `make toolchain esptool libhal STANDALONE=n`
 - [ESP8266_RTOS_SDK](https://github.com/espressif/ESP8266_RTOS_SDK), 
