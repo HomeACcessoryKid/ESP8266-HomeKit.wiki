@@ -4,7 +4,6 @@
 
 ## Build Instructions
 
-==============================
 Copyright 2016 HomeACcessoryKid - HacK - homeaccessorykid@gmail.com
 
 Licensed under the Apache License, Version 2.0 (the "License");  
