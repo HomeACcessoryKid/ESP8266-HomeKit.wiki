@@ -3,10 +3,7 @@
 
 ## Prerequisites
 - `xtensa-lx106-elf-gcc` toolchain. Recommended way to get this on your computer is to install [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk). Install using `make toolchain esptool libhal STANDALONE=n`
-- [ESP8266_RTOS_SDK](https://github.com/espressif/ESP8266_RTOS_SDK), 
-- [ESP8266-HomeKit](https://github.com/HomeACcessoryKid/ESP8266-HomeKit), install using 
-`git clone https://github.com/HomeACcessoryKid/ESP8266-HomeKit.git`
-
+- [ESP8266_RTOS_SDK](https://github.com/espressif/ESP8266_RTOS_SDK)  
 
 ## Build Instructions
 
@@ -14,47 +11,16 @@
 
 #### ESP8266/RTOS SDK
 
-When applying this software on the [ESP8266/RTOS SDK](https://github.com/espressif/ESP8266_RTOS_SDK) it is assumed that this environment already works as recommended. Consider using https://github.com/pfalcon/esp-open-sdk. The directories from `hkc` folder should be duplicated in `include` and `third_party` folders respectively within ESP8266_RTOS_SDK. The content can be hardlinked to serve github.
-
-```
-.
-├── hkc
-│   ├── include
-│   │   └── hkc
-│   │       ├── hkc.h
-│   │       └── user_settings.h
-│   └── third_party
-│       └── hkc
-│           ├── Makefile
-│           ├── hk.h
-│           ├── hkc.c
-│           └── todo.txt
-```
-
-ESP8266-HomeKit will need more space than originally foreseen in ESP8266_RTOS_SDK 1.5.0 which was to start irom at 0x20000. To address this it is needed to change the `ld/eagle.app.v6.ld` file:
-
-```diff
-diff ld/eagle.app.v6.ld.0 ld/eagle.app.v6.ld
-29c29,30
-<   irom0_0_seg :                       	org = 0x40220000, len = 0x5C000
----
-> /*irom0_0_seg :                       	org = 0x40220000, len = 0x5C000 */
->   irom0_0_seg :                       	org = 0x40214000, len = 0x67000
-```
-
-for convenience also change the master Makefile:
-```diff
-diff ESP8266/source/ESP8266_RTOS_SDK-master-v1.5.0/Makefile Makefile 
-271c271
-< 	@echo "eagle.irom0text.bin---->0x20000"
----
-> 	@echo "eagle.irom0text.bin---->0x14000"
-```
+First edit `ESP8266_RTOS_SDK/.git/info/exclude` and add `/ESP8266-HomeKit*/` to it if you used Git to get ESP8266_RTOS_SDK  
+Then git clone [ESP8266-HomeKit](https://github.com/HomeACcessoryKid/ESP8266-HomeKit) and [ESP8266-HomeKit-Demo](https://github.com/HomeACcessoryKid/ESP8266-HomeKit-Demo) from the ESP8266_RTOS_SDK directory   
+`git clone https://github.com/HomeACcessoryKid/ESP8266-HomeKit.git`  
+`git clone https://github.com/HomeACcessoryKid/ESP8266-HomeKit-Demo.git`
 
 #### wolfSSL
 
-[Included](https://github.com/HomeACcessoryKid/ESP8266-HomeKit/tree/master/wolfcrypt) is a subsection of the [wolfSSL 3.9.8](https://www.wolfssl.com/wolfSSL/Blog/Entries/2016/7/29_wolfSSL_Version_3.9.8_is_Here!.html) distribution for convenience.
-Please download your own copy and verify the equality of the files (*.0 is original)
+Included \([src](https://github.com/HomeACcessoryKid/ESP8266-HomeKit/tree/master/hkc/wolfcrypt),[hdr](https://github.com/HomeACcessoryKid/ESP8266-HomeKit/tree/master/hkc/include/wolfssl)\) is a subsection of the [wolfSSL 3.9.8](https://www.wolfssl.com/wolfSSL/Blog/Entries/2016/7/29_wolfSSL_Version_3.9.8_is_Here!.html) distribution for convenience.  
+We had to change 3 files which will be documented below the file tree.  
+Please download your own copy and verify the equality of the files (*.0 is original)  
 Note that additional src files should be removed to prevent excess irom size.
 
 ```
@@ -151,25 +117,13 @@ $ diff include/wolfssl/wolfcrypt/settings.h.0 include/wolfssl/wolfcrypt/settings
 
 ### Compiling
 
-1. CD to the correct folder
+1. Goto the ESP8266-HomeKit directory
 ```bash
 cd ESP8266-HomeKit
-(cd ../third_party/ ; ./make_lib.sh hkc );./gen_misc.sh
+./deploy.sh  
 ```
-2. If you want to skip building hkc lib, just use
-```
-./gen_misc.sh
-```
+This will create the files:
+* ESP8266_RTOS_SDK/lib/libhkc.a
+* ESP8266_RTOS_SDK/include/hkc.h
 
-### Flashing:
-
-```bash
-../../esptool/esptool.py --baud 230400 -p /dev/cu.usbserial-AH12345H write_flash 0x00000 ../bin/eagle.flash.bin 0x14000 ../bin/eagle.irom0text.bin
-```
-
-### Usage:
-
-- The code writes clients keys to sector 0x13000
-- After boot, if the device is not yet paired, an srp-key is calculated in about 25 seconds
-- After that the server starts and mulicastdns starts to advertize
-- The default pincode is `031-45-154`
+2. Now follow the instructions from ESP8266-HomeKit-Demo 
