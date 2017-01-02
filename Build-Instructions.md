@@ -2,7 +2,8 @@
 # Build instructions for ESP8266-HomeKit
 
 ## Prerequisites
-- `xtensa-lx106-elf-gcc` toolchain. Recommended way to get this on your computer is to install [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk). Install using `make toolchain esptool libhal STANDALONE=n`
+- `xtensa-lx106-elf-gcc` toolchain. Recommended way to get this on your computer is to install [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk).  
+Install using `make toolchain esptool libhal STANDALONE=n`
 - [ESP8266_RTOS_SDK](https://github.com/espressif/ESP8266_RTOS_SDK)  
 
 ## Build Instructions
@@ -16,9 +17,28 @@ Then git clone [ESP8266-HomeKit](https://github.com/HomeACcessoryKid/ESP8266-Hom
 `git clone https://github.com/HomeACcessoryKid/ESP8266-HomeKit.git`  
 `git clone https://github.com/HomeACcessoryKid/ESP8266-HomeKit-Demo.git`
 
+
+
+=========================
+
+### Compiling
+
+1. Goto the ESP8266-HomeKit directory
+```bash
+cd ESP8266-HomeKit
+./deploy.sh  
+```
+This will create the files:
+* ESP8266_RTOS_SDK/lib/libhkc.a
+* ESP8266_RTOS_SDK/include/hkc.h
+
+2. Now follow the instructions from ESP8266-HomeKit-Demo 
+
+
+=====================
 #### wolfSSL
 
-Included \([src](https://github.com/HomeACcessoryKid/ESP8266-HomeKit/tree/master/hkc/wolfcrypt),[hdr](https://github.com/HomeACcessoryKid/ESP8266-HomeKit/tree/master/hkc/include/wolfssl)\) is a subsection of the [wolfSSL 3.9.8](https://www.wolfssl.com/wolfSSL/Blog/Entries/2016/7/29_wolfSSL_Version_3.9.8_is_Here!.html) distribution for convenience.  
+Included \([src](https://github.com/HomeACcessoryKid/ESP8266-HomeKit/tree/master/hkc/wolfcrypt),[hdr](https://github.com/HomeACcessoryKid/ESP8266-HomeKit/tree/master/hkc/include/wolfssl)\) is a subsection of the [wolfSSL 3.9.8](https://github.com/wolfSSL/wolfssl/releases/tag/v3.9.8) distribution for convenience.  
 We had to change 3 files which will be documented below the file tree.  
 Please download your own copy and verify the equality of the files (*.0 is original)  
 Note that additional src files should be removed to prevent excess irom size.
@@ -112,18 +132,3 @@ $ diff include/wolfssl/wolfcrypt/settings.h.0 include/wolfssl/wolfcrypt/settings
 > #define WOLFSSL_USER_SETTINGS
 > 
 ```
-
-=========================
-
-### Compiling
-
-1. Goto the ESP8266-HomeKit directory
-```bash
-cd ESP8266-HomeKit
-./deploy.sh  
-```
-This will create the files:
-* ESP8266_RTOS_SDK/lib/libhkc.a
-* ESP8266_RTOS_SDK/include/hkc.h
-
-2. Now follow the instructions from ESP8266-HomeKit-Demo 
