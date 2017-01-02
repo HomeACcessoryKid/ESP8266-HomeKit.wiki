@@ -3,7 +3,7 @@ Connection tracking is important for a HomeKit Accessory
 We use the pespconn->reserve pointer to store our private information called pcryp (it mainly contains crypto stuff)
 This pcryp is the main structure to send between routines and contains a pointer to the espconn.
 In some cases we know the pcryp directly and we deduce the espconn. Sometimes we know the espconn and can deduce the pcryp
-```
+```c
 //hk.h
 typedef struct _crypto_parm {
     xSemaphoreHandle semaphore;
@@ -24,7 +24,7 @@ typedef struct _crypto_parm {
 } crypto_parm;
 ```
 For example, in the `send_events` function `arg` is the `pcryp` and we also look at all other connections via `plist` (explained below)
-```
+```c
 void    send_events(void *arg, int aid, int iid)
 {
     crypto_parm *pcryp = arg;
@@ -53,11 +53,11 @@ Originally Espressif had all their source open. But since some time they have it
 However, the actual structure has changed very little. We can redefine ourselves.
 We use the following definitions based on memory inspection and some trial and error.  
 (If this would fail in the future, we can set up a linked list of pcryp pointers.)
-```
+```c
 //global
 extern  espconn_msg *plink_active;
 ```
-```
+```c
 //in a function
 espconn_msg *plist = NULL;
 plist = plink_active;
@@ -66,7 +66,7 @@ plist = plink_active;
         plist = plist ->pnext;
     }
 ```
-```
+```c
 //hk.h
 typedef struct _espconn_msg{
     struct espconn *pespconn;
