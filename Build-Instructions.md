@@ -76,6 +76,24 @@ diff ESP8266/source/ESP8266_RTOS_SDK-master-v1.5.0/Makefile Makefile
 cd ESP8266-HomeKit
 ./deploy.sh  
 ```
+- If all goes well, you should see 
+```bash
+!!!
+SDK_PATH: /Volumes/case-sensitive/ESP8266_RTOS_SDK
+BIN_PATH: /Volumes/case-sensitive/ESP8266_RTOS_SDK/bin
+
+No boot needed.
+Generate eagle.flash.bin and eagle.irom0text.bin successully in BIN_PATH
+eagle.flash.bin-------->0x00000
+eagle.irom0text.bin---->0x14000
+!!!
+Mon Jan  2 10:35:30 PST 2017
+-rw-r--r--  1 Ady  staff   37344 Jan  2 10:35 ../bin/eagle.flash.bin
+-rwxr-xr-x  1 Ady  staff  388988 Jan  2 10:35 ../bin/eagle.irom0text.bin
+../../esptool/esptool.py --baud 230400 -p /dev/cu.usbserial-AH02MF3H write_flash 0x00000 ../bin/eagle.flash.bin 0x14000 ../bin/eagle.irom0text.bin
+$ 
+```
+
 -  Now follow the instructions from [ESP8266-HomeKit-Demo wiki](https://github.com/HomeACcessoryKid/ESP8266-HomeKit-Demo/wiki) 
 
 
