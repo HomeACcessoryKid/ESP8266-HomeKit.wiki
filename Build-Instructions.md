@@ -17,9 +17,10 @@
 $git clone https://github.com/espressif/ESP8266_RTOS_SDK.git
 
 $sudo nano ESP8266_RTOS_SDK/.git/info/exclude
+```
 
 ![image](https://cloud.githubusercontent.com/assets/744810/21594146/f61f8384-d0d3-11e6-95ad-852ff9249a9e.png)
-```
+
 
  - Then git clone [ESP8266-HomeKit](https://github.com/HomeACcessoryKid/ESP8266-HomeKit) and [ESP8266-HomeKit-Demo](https://github.com/HomeACcessoryKid/ESP8266-HomeKit-Demo) from the ESP8266_RTOS_SDK directory   
 `git clone https://github.com/HomeACcessoryKid/ESP8266-HomeKit.git`  
