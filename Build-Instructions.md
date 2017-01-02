@@ -2,8 +2,7 @@
 # Build instructions for ESP8266-HomeKit
 
 ## Prerequisites
-- `xtensa-lx106-elf-gcc` toolchain. Recommended way to get this on your computer is to install [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk).  
-Install using `make toolchain esptool libhal STANDALONE=n`
+- `xtensa-lx106-elf-gcc` toolchain. Recommended way to get this on your computer is to install [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk). Install using `make toolchain esptool libhal STANDALONE=n`
 - [ESP8266_RTOS_SDK](https://github.com/espressif/ESP8266_RTOS_SDK)  
 
 ## Build Instructions
@@ -12,12 +11,40 @@ Install using `make toolchain esptool libhal STANDALONE=n`
 
 #### ESP8266/RTOS SDK
 
-First edit `ESP8266_RTOS_SDK/.git/info/exclude` and add `/ESP8266-HomeKit*/` to it if you used Git to get ESP8266_RTOS_SDK  
-Then git clone [ESP8266-HomeKit](https://github.com/HomeACcessoryKid/ESP8266-HomeKit) and [ESP8266-HomeKit-Demo](https://github.com/HomeACcessoryKid/ESP8266-HomeKit-Demo) from the ESP8266_RTOS_SDK directory   
+ - If you clone ESP8266_RTOS_SDK using git, first edit `ESP8266_RTOS_SDK/.git/info/exclude` and add `/ESP8266-HomeKit*/` to it.
+
+```bash
+$git clone https://github.com/espressif/ESP8266_RTOS_SDK.git
+
+$sudo nano ESP8266_RTOS_SDK/.git/info/exclude
+
+![image](https://cloud.githubusercontent.com/assets/744810/21594146/f61f8384-d0d3-11e6-95ad-852ff9249a9e.png)
+```
+
+ - Then git clone [ESP8266-HomeKit](https://github.com/HomeACcessoryKid/ESP8266-HomeKit) and [ESP8266-HomeKit-Demo](https://github.com/HomeACcessoryKid/ESP8266-HomeKit-Demo) from the ESP8266_RTOS_SDK directory   
 `git clone https://github.com/HomeACcessoryKid/ESP8266-HomeKit.git`  
 `git clone https://github.com/HomeACcessoryKid/ESP8266-HomeKit-Demo.git`
 
-
+ - You folder structure should look like this:
+```diff
+ESP8266_RTOS_SDK
+---
+> ├── ESP8266-HomeKit
+> ├── ESP8266-HomeKit-Demo
+├── LICENSE
+├── Makefile
+├── README.md
+├── bin
+├── documents
+├── driver_lib
+├── examples
+├── extra_include
+├── include
+├── ld
+├── lib
+├── third_party
+└── tools
+```
 
 =========================
 
