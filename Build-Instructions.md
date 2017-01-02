@@ -26,7 +26,7 @@ $sudo nano ESP8266_RTOS_SDK/.git/info/exclude
 `git clone https://github.com/HomeACcessoryKid/ESP8266-HomeKit.git`  
 `git clone https://github.com/HomeACcessoryKid/ESP8266-HomeKit-Demo.git`
 
- - You folder structure should look like this:
+ - Your folder structure should look like this:
 ```
 ESP8266_RTOS_SDK
 ├── ESP8266-HomeKit
@@ -50,13 +50,14 @@ ESP8266_RTOS_SDK
 
 ### Compiling
 
-1. Goto the ESP8266-HomeKit directory and run the `deploy.sh` shell script.
-    cd ESP8266-HomeKit
-    ./deploy.sh  
-This will create the files:
-* ESP8266_RTOS_SDK/lib/libhkc.a
-* ESP8266_RTOS_SDK/include/hkc.h
-2. Now follow the instructions from [ESP8266-HomeKit-Demo wiki](https://github.com/HomeACcessoryKid/ESP8266-HomeKit-Demo/wiki) 
+- Goto the ESP8266-HomeKit directory and run the `deploy.sh` shell script. This will create the files:
+  - ESP8266_RTOS_SDK/lib/libhkc.a
+  - ESP8266_RTOS_SDK/include/hkc.h
+```bash
+cd ESP8266-HomeKit
+./deploy.sh  
+```
+-  Now follow the instructions from [ESP8266-HomeKit-Demo wiki](https://github.com/HomeACcessoryKid/ESP8266-HomeKit-Demo/wiki) 
 
 
 =====================
