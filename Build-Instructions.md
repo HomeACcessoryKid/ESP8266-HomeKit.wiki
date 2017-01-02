@@ -28,8 +28,6 @@ $sudo nano ESP8266_RTOS_SDK/.git/info/exclude
  - You folder structure should look like this:
 ```diff
 ESP8266_RTOS_SDK
-< 	
----
 > 	├── ESP8266-HomeKit
 > 	├── ESP8266-HomeKit-Demo
 ├── LICENSE
