@@ -49,7 +49,7 @@ void    send_events(void *arg, int aid, int iid)
 }
 ```
 
-Originally Esspresif had all their source open. But since some time they have it closed.
+Originally Espressif had all their source open. But since some time they have it closed.
 However, the actual structure has changed very little. We can redefine ourselves.
 We use the following definitions based on memory inspection and some trial and error.  
 (If this would fail in the future, we can set up a linked list of pcryp pointers.)
