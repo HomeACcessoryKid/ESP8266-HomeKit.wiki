@@ -4,3 +4,4 @@
  * [Concepts](https://github.com/HomeACcessoryKid/ESP8266-HomeKit/wiki/Concepts)
    * [UserDatabase](https://github.com/HomeACcessoryKid/ESP8266-HomeKit/wiki/UserDatabase)
    * [Connections](https://github.com/HomeACcessoryKid/ESP8266-HomeKit/wiki/Connections)
+ * something else
