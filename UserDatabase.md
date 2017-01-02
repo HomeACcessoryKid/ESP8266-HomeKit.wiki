@@ -34,4 +34,12 @@ Only if the client completes the verify steps and collects the accessories URL d
 Only then do we not send the pairing flag anymore.
 If the owner is unpaired then we mutilate the signature and reset the ESP8266 which erases the flash and all bits are back to '1'
 
+example of key 1 de-activated and key 2 re-actived after having been deactivated earlier.
+```
+204ABCDE-F012-3456-7890-ABCDEF012345 -- 007fffffffffffffffffffff3230
+764ABCDE-F012-3456-7890-ABCDEF012345 -- 7f7fffffffffffffffffffff3736
+9A4ABCDE-F012-3456-7890-ABCDEF012345 -- 3f7fffffffffffffffffffff3941
+key 2 loaded - result: 0
+```
+
 *) this is not compatible with the new system Apple introduced in iOS10 which allows invited users to become owner as well. We will need to re-write this code
