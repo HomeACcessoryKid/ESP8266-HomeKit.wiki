@@ -50,7 +50,7 @@ ESP8266_RTOS_SDK
 
 ### Compiling
 
-1. Goto the ESP8266-HomeKit directory
+1. Goto the ESP8266-HomeKit directory and run the `deploy.sh` shell script.
 ```bash
 cd ESP8266-HomeKit
 ./deploy.sh  
@@ -58,7 +58,6 @@ cd ESP8266-HomeKit
 This will create the files:
 * ESP8266_RTOS_SDK/lib/libhkc.a
 * ESP8266_RTOS_SDK/include/hkc.h
-
 2. Now follow the instructions from [ESP8266-HomeKit-Demo wiki](https://github.com/HomeACcessoryKid/ESP8266-HomeKit-Demo/wiki) 
 
 
