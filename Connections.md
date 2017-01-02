@@ -54,6 +54,19 @@ However, the actual structure has changed very little. We can redefine ourselves
 We use the following definitions based on memory inspection and some trial and error.  
 (If this would fail in the future, we can set up a linked list of pcryp pointers.)
 ```
+//global
+extern  espconn_msg *plink_active;
+```
+```
+//in a function
+espconn_msg *plist = NULL;
+plist = plink_active;
+    while(plist != NULL){ 
+        //do something with plist->pespconn
+        plist = plist ->pnext;
+    }
+```
+```
 //hk.h
 typedef struct _espconn_msg{
     struct espconn *pespconn;
@@ -85,17 +98,4 @@ typedef struct _espconn_msg{
     void *p27;
     int i28;
 }espconn_msg;
-```
-```
-//global
-extern  espconn_msg *plink_active;
-```
-```
-//in a function
-espconn_msg *plist = NULL;
-plist = plink_active;
-    while(plist != NULL){ 
-        //do something with plist->pespconn
-        plist = plist ->pnext;
-    }
 ```
