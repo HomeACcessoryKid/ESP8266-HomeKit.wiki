@@ -29,8 +29,8 @@ $sudo nano ESP8266_RTOS_SDK/.git/info/exclude
 ```diff
 ESP8266_RTOS_SDK
 ---
->├── ESP8266-HomeKit
->├── ESP8266-HomeKit-Demo
+> ├── ESP8266-HomeKit
+> ├── ESP8266-HomeKit-Demo
 ├── LICENSE
 ├── Makefile
 ├── README.md
