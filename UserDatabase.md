@@ -3,7 +3,7 @@ The accessory uses sector 0x13 (hardcoded for now) to store its information
 One sector is 4096 bytes (0x1000) and it is divided in:
 * 50x80 bytes for client keys
 *  1x64 bytes for server key (public and private part)
-*  1x16 bytes reserved for username (now equal to station-mac-address)
+*  1x16 bytes used for username (random generated after initialisation)
 *  1x16 bytes for the signature that determines if the flash is valid or needs re-init
 
 The first client key (#0) is considered to be the 'owner' of the accessory *)
@@ -42,4 +42,4 @@ example of key 1 de-activated and key 2 re-actived after having been deactivated
 key 2 loaded - result: 0
 ```
 
-*) this is not compatible with the new system Apple introduced in iOS10 which allows invited users to become owner as well. We will need to re-write this code
+*) in order to support the flag that apple introduced to make a guest also capable of changes, we will need an extra bit. Further code needs to be developed... lets see if we can keep it backward compatible
